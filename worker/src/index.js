@@ -4,7 +4,7 @@
 import catalog from './catalog.json';
 
 const PASSWORD = 'sahra2026';
-const USERS = new Set(['demo', ...Array.from({ length: 40 }, (_, i) => `tester${i + 1}`)]);
+const USERS = new Set(['demo', ...Array.from({ length: 120 }, (_, i) => `tester${i + 1}`)]);
 const WINDOW = 5; // segments in a live playlist
 
 const LIVE_CATS = [{ category_id: '1', category_name: 'Movie Channels', parent_id: 0 }, { category_id: '2', category_name: 'Kids', parent_id: 0 }];
@@ -227,7 +227,7 @@ function home(base) {
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#222}code{background:#f2f2f2;padding:2px 6px;border-radius:4px}</style>
 <h1>Sahra demo server</h1>
 <p>A test server for the <a href="https://sahratv.app">Sahra</a> IPTV player, for app store reviewers and testers. It speaks the Xtream Codes API.</p>
-<ul><li>Server: <code>${base}</code></li><li>Usernames: <code>tester1</code> … <code>tester40</code></li><li>Password: <code>${PASSWORD}</code></li>
+<ul><li>Server: <code>${base}</code></li><li>Usernames: <code>tester1</code> … <code>tester120</code></li><li>Password: <code>${PASSWORD}</code></li>
 <li>M3U: <code>${base}/get.php?username=tester1&amp;password=${PASSWORD}&amp;type=m3u_plus</code></li></ul>
 <h2>Content and credits</h2>
 <p>All videos are open movies by the Blender Foundation (www.blender.org), used under Creative Commons Attribution licences:

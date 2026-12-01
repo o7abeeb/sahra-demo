@@ -4,7 +4,7 @@ A small Xtream Codes–compatible test server for the [Sahra](https://sahratv.ap
 reviewers (Samsung TV Seller Office, Google Play) and testers. It is not part of the app and is not offered to users.
 
 - Server: `https://demo.sahratv.app` (also `http://`)
-- Usernames: `tester1` … `tester40` · Password: `sahra2026`
+- Usernames: `tester1` … `tester120` · Password: `sahra2026`
 - M3U: `https://demo.sahratv.app/get.php?username=tester1&password=sahra2026&type=m3u_plus`
 
 ## How it works
