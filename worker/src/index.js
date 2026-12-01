@@ -29,12 +29,21 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const url = new URL(req.url);
-    const media = (env.MEDIA_BASE || 'https://o7abeeb.github.io/sahra-demo/media').replace(/\/$/, '');
+    const origin = (env.MEDIA_BASE || 'https://o7abeeb.github.io/sahra-demo/media').replace(/\/$/, '');
     const base = `${url.protocol}//${url.host}`;
     const q = url.searchParams;
     const p = url.pathname;
+    const media = p.startsWith('/media/') ? origin : `${base}/media`;
 
     if (p === '/' || p === '') return text(home(base), 'text/html; charset=utf-8', 3600);
+    // Media from the same origin as the playlists: Android's built-in HLS player refuses segments from another host.
+    if (p.startsWith('/media/')) {
+      const r = await fetch(media + p.slice(6), { cf: { cacheEverything: true, cacheTtl: 86400 } });
+      const h = new Headers(r.headers);
+      for (const [k, v] of Object.entries(cors)) h.set(k, v);
+      h.set('cache-control', 'public, max-age=86400');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (p.startsWith('/img/logo/')) return text(logo(Number(p.slice(10).replace(/\D/g, ''))), 'image/svg+xml', 86400);
 
     const authed = (u, pw) => USERS.has(String(u || '').toLowerCase()) && pw === PASSWORD;
