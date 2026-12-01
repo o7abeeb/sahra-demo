@@ -1,0 +1,11 @@
+{
+  "name": "sahra-demo-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "sahra-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "demo.sahratv.app", "custom_domain": true }],
+  "vars": { "MEDIA_BASE": "https://o7abeeb.github.io/sahra-demo/media" }
+}
